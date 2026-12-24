@@ -64,3 +64,16 @@
   #colony #colony-grid.plantation-diorama {grid-template-columns:repeat(2,minmax(0,1fr));padding:44px 4px 7px;gap:2px;}
   #colony #colony-grid.plantation-diorama .plot {aspect-ratio:1.27;}
 }
+/* Avoid shrinking grid tracks under the scroll height on narrow screens. */
+#colony #colony-grid.plantation-diorama {
+  grid-auto-rows: max-content;
+  align-items: start;
+  justify-items: stretch;
+  background-repeat: no-repeat;
+}
+#colony #colony-grid.plantation-diorama .plot {
+  width: 100%; max-width: 100%; transform: none;
+}
+#colony #colony-grid.plantation-diorama .plot-empty-overlay {
+  top: auto; height: auto; width: auto; flex-direction: row;
+}

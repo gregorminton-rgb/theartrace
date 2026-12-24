@@ -1,6 +1,6 @@
 // Offline support for Grand Art Tour 1925.
 // Bump CACHE_VERSION whenever a cached file changes.
-const CACHE_VERSION = 'grandarttour-v105-20261224-diorama';
+const CACHE_VERSION = 'grandarttour-v106-20261224-diorama';
 const AUCTION_CACHE_SUFFIX = '-cityart';
 const CORE_CACHE = `${CACHE_VERSION}${AUCTION_CACHE_SUFFIX}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}${AUCTION_CACHE_SUFFIX}-runtime`;
