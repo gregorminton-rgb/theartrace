@@ -7,12 +7,12 @@
     var progress = Math.max(0, Math.min(1, Number(d.progress) / 100 || 0));
     var level = Number(d.level) || 0, workers = Math.min(4, Number(d.workers) || 0);
     var crop = d.crop, ripe = d.ripe === '1', empty = crop === 'empty';
-    var key = [crop, Math.round(progress * 12), level, workers, ripe, d.plot].join(':');
+    var key = [d.colony, crop, Math.round(progress * 12), level, workers, ripe, d.plot].join(':');
     canvas.width = W * SCALE; canvas.height = H * SCALE;
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
     if (cache.has(key)) { ctx.drawImage(cache.get(key), 0, 0); return; }
-    var seed = 1931 + (Number(d.plot) || 0) * 991;
+    var seed = 1931 + (Number(d.plot) || 0) * 991 + String(d.colony || '').length * 7919;
     function random() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
     function p(u, v, z) { return [54 + 171*u - 43*v, 51 + 31*u + 85*v - (z || 0)]; }
     function polygon(points, color, stroke) {
@@ -148,12 +148,12 @@
     cache.set(key,snapshot);
   }
   window.PlantationArt = {
-    enabled: function(id) { return id === 'guatemala' && !!document.createElement('canvas').getContext('2d'); },
+    enabled: function(id) { return !!document.createElement('canvas').getContext('2d'); },
     markup: function(crop,progress,level,ripe,workers,plot) {
       return '<canvas class="estate-plot-art" aria-hidden="true" data-crop="'+crop+'" data-progress="'+progress+'" data-level="'+level+'" data-ripe="'+(ripe?1:0)+'" data-workers="'+(workers||0)+'" data-plot-index="'+plot+'"></canvas>';
     },
-    paint: function(grid) {
-      grid.querySelectorAll('.estate-plot-art').forEach(function(c) { c.dataset.plot = c.dataset.plotIndex;paintField(c); });
+    paint: function (grid, colony) {
+      grid.querySelectorAll('.estate-plot-art').forEach(function(c) { c.dataset.plot = c.dataset.plotIndex; c.dataset.colony = colony || 'guatemala';paintField(c); });
     }
   };
 }());

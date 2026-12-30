@@ -492,7 +492,7 @@
       grid.style.backgroundImage = diorama ? '' : (colony.bg || 'none');
       grid.style.backgroundSize = diorama ? '' : 'cover';
       grid.style.backgroundPosition = diorama ? '' : 'center';
-      if (diorama) window.PlantationArt.paint(grid);
+      if (diorama) window.PlantationArt.paint(grid, G.colonyId);
       bindGridSwipe(grid);
       el('colony-inspector').innerHTML = colonyInspectorHTML();
       var de = window.ArtRaceLanguage && window.ArtRaceLanguage.get() === 'de';
