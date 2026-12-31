@@ -51,3 +51,5 @@ Images: CC BY 4.0. Attribution: "TheArtRace by gregorminton-rgb".
 
 Contributions are welcome. Please keep new assets under a licence compatible
 with CC BY 4.0 and list them in this file.
+
+- `images/guatemala-diorama.webp`: original AI-generated landscape for the Guatemala plantation visual test, added as a new project image under CC BY 4.0; attribution: TheArtRace by gregorminton-rgb.

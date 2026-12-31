@@ -1,6 +1,6 @@
 // Offline support for Grand Art Tour 1925.
 // Bump CACHE_VERSION whenever a cached file changes.
-const CACHE_VERSION = 'grandarttour-v104-20261110-cityart';
+const CACHE_VERSION = 'grandarttour-v106-20261224-diorama';
 const AUCTION_CACHE_SUFFIX = '-cityart';
 const CORE_CACHE = `${CACHE_VERSION}${AUCTION_CACHE_SUFFIX}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}${AUCTION_CACHE_SUFFIX}-runtime`;
@@ -10,6 +10,8 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './plantation-diorama.css',
+  './images/guatemala-diorama.webp',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -25,6 +27,7 @@ const CORE_ASSETS = [
   './map.js',
   './app-state.js',
   './app-crew.js',
+  './app-plantation-art.js',
   './app-colonies.js',
   './app-core.js',
   './art-notes.js',

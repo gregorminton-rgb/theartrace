@@ -484,12 +484,15 @@
       el('colony-workers').innerHTML = colonyWorkersHTML();
       var grid = el('colony-grid');
       var gridScroll = grid.scrollTop;
+      var diorama = window.PlantationArt && window.PlantationArt.enabled(G.colonyId);
+      grid.classList.toggle('plantation-diorama', !!diorama);
       grid.innerHTML = colonyGridHTML();
       grid.scrollTop = gridScroll;
-      grid.style.background = colony.bg || '';
-      grid.style.backgroundImage = colony.bg || 'none';
-      grid.style.backgroundSize = 'cover';
-      grid.style.backgroundPosition = 'center';
+      grid.style.background = diorama ? '' : (colony.bg || '');
+      grid.style.backgroundImage = diorama ? '' : (colony.bg || 'none');
+      grid.style.backgroundSize = diorama ? '' : 'cover';
+      grid.style.backgroundPosition = diorama ? '' : 'center';
+      if (diorama) window.PlantationArt.paint(grid, G.colonyId);
       bindGridSwipe(grid);
       el('colony-inspector').innerHTML = colonyInspectorHTML();
       var de = window.ArtRaceLanguage && window.ArtRaceLanguage.get() === 'de';
@@ -1000,7 +1003,8 @@
           '</div>' +
         '</div>' +
         (isRipe ? '<div class="plot-sickle-badge">🌾 <span>' + (german ? 'ERNTEN' : 'HARVEST') + '</span></div>' : '') +
-        farmFieldSVG(crop, f, pct) +
+        (window.PlantationArt && window.PlantationArt.enabled(G.colonyId) ?
+          window.PlantationArt.markup(crop.id, pct, f.level, isRipe, f.workers, i) : farmFieldSVG(crop, f, pct)) +
         '<div class="plot-farm-foot">' +
           '<div class="field-progress"><i style="width:' + pct + '%"></i></div>' +
           '<div class="plot-foot-bar">' +
@@ -1029,7 +1033,8 @@
     return '<button type="button" class="plot plot--empty' + emptyLvlClass + (armedCrop ? ' can-plant' : '') + '"' +
       ' data-colony="plant-at" data-plot="' + i + '" data-empty="1"' +
       ' title="' + (armedCrop ? (german ? 'Tippen zum Säen von ' + armedCrop.label : 'Tap to sow ' + armedCrop.label) : '') + '">' +
-      farmEmptySoilSVG(emptyLvl) +
+      (window.PlantationArt && window.PlantationArt.enabled(G.colonyId) ?
+        window.PlantationArt.markup('empty', 0, emptyLvl, false, 0, i) : farmEmptySoilSVG(emptyLvl)) +
       '<div class="plot-empty-overlay">' +
         '<span class="plot-empty-icon">' + (armedCrop ? armedEmoji : '+') + '</span>' +
         '<span class="plot-empty-title">' + plantLabel + '</span>' +
