@@ -1,0 +1,26 @@
+name: Package HTML5 game for itch.io
+on:
+  push:
+    branches:
+      - build/itchio-html5-zip
+  workflow_dispatch:
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          mkdir -p dist
+          git archive --format=zip --output=dist/grand-art-tour-1925-itchio.zip HEAD
+          unzip -Z1 dist/grand-art-tour-1925-itchio.zip | grep -Fxq 'index.html'
+          unzip -tq dist/grand-art-tour-1925-itchio.zip
+          ls -lh dist/grand-art-tour-1925-itchio.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grand-art-tour-1925-itchio
+          path: dist/grand-art-tour-1925-itchio.zip
+          retention-days: 30
