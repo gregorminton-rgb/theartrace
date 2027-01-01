@@ -1,48 +1,65 @@
 # Grand Art Tour 1925
 
-A browser trading game about buying art low, selling it high, and staying clear
-of forgeries and the bank. Travel between European, colonial and trade cities,
-run plantations and colonies for raw goods, and build your reputation on the
-auction floor.
+**A free, playable browser strategy game about art trading, auctions and building a trading empire in 1925.**
 
-Collect 105 artworks by 35 artists, with exactly three distinct works per artist.
+> **Public Alpha:** Grand Art Tour 1925 is still in development. Features, balancing and visuals may change. Feedback and bug reports are very welcome.
 
-Plain HTML, CSS and JavaScript. No build step, no backend.
+### 🎮 [Play the free browser alpha](https://gregorminton-rgb.github.io/theartrace/)
 
-## ▶️ Play now
+**No download. No account.** Play in your browser on desktop or mobile. You can also install it as a Progressive Web App (PWA).
 
-**[Start Grand Art Tour 1925](https://gregorminton-rgb.github.io/theartrace/)**
+[Play now](https://gregorminton-rgb.github.io/theartrace/) · [Report a bug or share feedback](https://github.com/gregorminton-rgb/theartrace/issues/new/choose) · [Source code](https://github.com/gregorminton-rgb/theartrace)
 
-No install, no account — it runs in the browser and works offline after the
-first visit.
+## What is Grand Art Tour 1925?
 
-## Play locally
+Start as an art trader in 1925. Buy paintings, watch market prices, travel between cities, bid at auctions and grow your business — while keeping an eye on rivals, forgeries and the bank.
 
-The game must be served over HTTP (a `file://` page cannot load the bundled data).
+### What can you do?
+
+- **Trade art:** find opportunities across a collection of 105 artworks by 35 artists.
+- **Visit auctions:** bid for works and build your reputation.
+- **Travel and trade:** explore European and international trading cities.
+- **Develop production:** operate plantations and colonies to supply raw goods.
+- **Manage risk:** balance your finances and avoid costly forgeries.
+
+This is a work-in-progress indie project, not a finished commercial release.
+
+## Help shape the game
+
+**Have 5–10 minutes?** [Try the alpha](https://gregorminton-rgb.github.io/theartrace/) and tell me what feels fun, confusing or broken.
+
+- [🐞 Report a bug](https://github.com/gregorminton-rgb/theartrace/issues/new?template=bug-report.md)
+- [💬 Share gameplay feedback](https://github.com/gregorminton-rgb/theartrace/issues/new?template=alpha-feedback.md)
+- [💡 Suggest a feature](https://github.com/gregorminton-rgb/theartrace/issues/new?template=feature-request.md)
+
+Useful details include your browser/device, what you tried to do, what happened, and (if possible) a screenshot. Please don't post personal information.
+
+## Play offline / install as an app
+
+The game is a Progressive Web App (PWA). After your first visit, core files are cached. Music and additional images are cached as they are used.
+
+- **Chrome / Edge on desktop:** use the install icon in the address bar, when available.
+- **Chrome on Android:** browser menu → **Install app** / **Add to Home screen**.
+- **Safari on iOS:** Share → **Add to Home Screen**.
+
+Offline support depends on what your device has already cached.
+
+## For developers
+
+Grand Art Tour 1925 uses **plain HTML, CSS and JavaScript**, without a build step or backend.
+
+### Run locally
+
+Serve the repository over HTTP; opening `index.html` with `file://` won't load the bundled data correctly.
 
 ```bash
 python -m http.server 8080
-# then open http://localhost:8080/
+# Open http://localhost:8080/
 ```
 
-On Windows, `serve.cmd` starts the same server.
+On Windows, `serve.cmd` starts the local server.
 
-### Play offline / install as an app
-
-The game is a Progressive Web App (PWA). On first visit it caches its code and
-core images. Music and extra pictures are cached the first time you use them.
-
-- **Desktop Chrome / Edge:** click the install icon in the address bar.
-- **Android Chrome:** menu → "Install app" / "Add to Home screen".
-- **iOS Safari:** Share → "Add to Home Screen".
-
-Once cached, the game runs without a connection. Service workers need HTTPS or
-`localhost`, so they do not work from a `file://` page.
-
-After changing game files, bump `CACHE_VERSION` in `sw.js` and the `?v=` value
-in `index.html` so players receive the update.
-
-## Project layout
+### Project layout
 
 | File / folder | Purpose |
 | --- | --- |
@@ -52,25 +69,30 @@ in `index.html` so players receive the update.
 | `cities-extra.js`, `works-extra.js` | Additional cities, painters and works |
 | `images.js`, `artwork-images.js` | Generated image manifests |
 | `engine.js` | Pure logic: prices, markets, travel, bank, studio |
-| `app-*.js` | Game screens and flow (core, shell, trade, art, colonies, map, audio) |
+| `app-*.js` | Game screens and flow |
 | `map.js`, `world-geo.js` | Canvas world map |
 | `vendor/pixi.min.js` | PixiJS 7.4.3 (MIT) |
 | `images/`, `music/` | Artwork, city pictures and soundtrack |
-| `tools/` | PowerShell importers and checks used during development |
+| `tools/` | Development checks and import scripts |
+
+After changing game files, bump `CACHE_VERSION` in `sw.js` and the `?v=` value in `index.html` so players receive updates.
 
 ## Contributing
 
-The `main` branch is protected. Changes go in through pull requests:
+The `main` branch is protected. Contributions are welcome via pull requests:
 
-1. Fork the repository, or create a branch if you have write access.
-2. Make your change and run `tools/cfgcheck.ps1` if you touched scripts, assets or the service worker.
-3. Open a pull request against `main` and describe what changed and why.
+1. Fork the repo or create a branch if you have write access.
+2. Make changes, and run `tools/cfgcheck.ps1` if you touched scripts, assets or the service worker.
+3. Open a pull request describing what you changed and why.
 
-## Credits
+For image and music licensing details, read [ASSETS.md](ASSETS.md).
 
-- Rendering: [PixiJS](https://pixijs.com/) v7.4.3, MIT License.
+## Credits and licensing
 
-## License
+- Rendering: [PixiJS](https://pixijs.com/) 7.4.3, MIT.
+- Code: MIT — see [LICENSE](LICENSE).
+- Images and music: separate CC BY 4.0 terms and attribution — see [ASSETS.md](ASSETS.md).
 
-Code is released under the MIT License (see `LICENSE`).
-Artwork and music have their own status; see `ASSETS.md`.
+---
+
+*Made by [gregorminton-rgb](https://github.com/gregorminton-rgb). Play it, break it, and help make the next alpha better.*
